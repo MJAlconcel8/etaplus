@@ -5,3 +5,5 @@ psycopg2-binary
 python-dotenv
 flask-jwt-extended
 bcrypt
+google-auth
+requests

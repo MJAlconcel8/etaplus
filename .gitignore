@@ -1,1 +1,9 @@
 .venv/
+
+# Environment files may contain secrets; keep them out of Git at every level.
+**/.env
+**/.env.*
+**/*.env
+**/*.env.*
+**/.envrc
+**/.flaskenv
