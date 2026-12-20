@@ -78,7 +78,7 @@ def google_login():
 		user={'id': user.id, 'email': user.email, 'name': user.name},
 	), 200
  
-# This endpoint returns the current user's information from a valid access token.
+# This endpoint returns the authenticated user's information using their JWT access token.
 @auth_bp.route('/me', methods=['GET'])
 @jwt_required()
 def get_current_user():

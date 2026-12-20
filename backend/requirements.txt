@@ -2,6 +2,7 @@ flask
 flask-sqlalchemy
 flask-cors
 psycopg2-binary
+psycopg[binary]
 python-dotenv
 flask-jwt-extended
 bcrypt

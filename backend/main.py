@@ -18,6 +18,11 @@ db.init_app(app)
 JWTManager(app)
 app.register_blueprint(auth_bp)
 
+# Development-only reset: erase registered tables and recreate them at startup.
+with app.app_context():
+    db.drop_all()
+    db.create_all()
+
 
 @app.route('/')
 # This function serves as the entry point for the Flask application. 
