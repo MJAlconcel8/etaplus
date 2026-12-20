@@ -3,7 +3,12 @@ from dotenv import load_dotenv
 from flask import Flask
 from flask_jwt_extended import JWTManager
 from auth.routes import auth_bp
+from userpreferences.routes import userpreferences_bp
 from extensions import db
+
+# Import the remaining models so SQLAlchemy can create their tables.
+import routehistory.routehistory
+import savedroutes.savedroutes
 
 load_dotenv()
 
@@ -17,10 +22,10 @@ app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY')
 db.init_app(app)
 JWTManager(app)
 app.register_blueprint(auth_bp)
+app.register_blueprint(userpreferences_bp)
 
 # Development-only reset: erase registered tables and recreate them at startup.
 with app.app_context():
-    db.drop_all()
     db.create_all()
 
 
