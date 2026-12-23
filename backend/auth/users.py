@@ -10,3 +10,6 @@ class User(db.Model):
     name = db.Column(db.String(255), nullable=False)
     created_at = db.Column(db.DateTime, default=datetime.now(timezone.utc))
     updated_at = db.Column(db.DateTime, default=datetime.now(timezone.utc), onupdate=datetime.now(timezone.utc))
+
+    saved_routes = db.relationship('SavedRoute', back_populates='user', lazy='select')
+    preferences = db.relationship('UserPreference', back_populates='user', lazy='select')

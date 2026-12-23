@@ -14,7 +14,7 @@ class UserPreference(db.Model):
     perferred_mode = db.Column(db.String(20), nullable=True)  # kept for database compatibility
     updated_at = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow)
 
-    user = db.relationship('User', backref=db.backref('preferences', lazy=True))
+    user = db.relationship('User', back_populates='preferences')
 
     @property
     def preferred_mode(self):

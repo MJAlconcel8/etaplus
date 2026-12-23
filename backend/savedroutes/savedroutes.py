@@ -13,4 +13,4 @@ class SavedRoute(db.Model):
     destination_label = db.Column(db.String(255), nullable=True)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
 
-    user = db.relationship('User', backref=db.backref('saved_routes', lazy=True))
+    user = db.relationship('User', back_populates='saved_routes')

@@ -3,6 +3,7 @@ from dotenv import load_dotenv
 from flask import Flask
 from flask_jwt_extended import JWTManager
 from auth.routes import auth_bp
+from savedroutes.routes import savedroutes_bp
 from userpreferences.routes import userpreferences_bp
 from extensions import db
 
@@ -22,6 +23,7 @@ app.config['JWT_SECRET_KEY'] = os.getenv('JWT_SECRET_KEY')
 db.init_app(app)
 JWTManager(app)
 app.register_blueprint(auth_bp)
+app.register_blueprint(savedroutes_bp)
 app.register_blueprint(userpreferences_bp)
 
 # Development-only reset: erase registered tables and recreate them at startup.
